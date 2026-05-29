@@ -22,6 +22,9 @@ import type {
   Organisation,
   OrganisationCreateData,
   OrganisationUpdateData,
+  Contact,
+  ContactCreateData,
+  ContactUpdateData,
 } from '@/types';
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000';
@@ -250,6 +253,10 @@ export async function removeMember(workspaceId: string, userId: string): Promise
   });
 }
 
+export async function deleteWorkspace(id: string): Promise<void> {
+  return request<void>(`/api/workspaces/${id}`, { method: 'DELETE' });
+}
+
 export async function transferOwnership(workspaceId: string, targetUserId: string): Promise<Workspace> {
   return request<Workspace>(`/api/workspaces/${workspaceId}/transfer-ownership`, {
     method: 'POST',
@@ -311,4 +318,36 @@ export async function updateOrganisation(id: string, data: OrganisationUpdateDat
 
 export async function deleteOrganisation(id: string): Promise<void> {
   return request<void>(`/api/organisations/${id}`, { method: 'DELETE' });
+}
+
+// --- Contacts ---
+
+export async function listContacts(): Promise<Contact[]> {
+  return request<Contact[]>('/api/contacts');
+}
+
+export async function createContact(data: ContactCreateData): Promise<Contact> {
+  return request<Contact>('/api/contacts', {
+    method: 'POST',
+    body: JSON.stringify(data),
+  });
+}
+
+export async function getContact(id: string): Promise<Contact> {
+  return request<Contact>(`/api/contacts/${id}`);
+}
+
+export async function updateContact(id: string, data: ContactUpdateData): Promise<Contact> {
+  return request<Contact>(`/api/contacts/${id}`, {
+    method: 'PATCH',
+    body: JSON.stringify(data),
+  });
+}
+
+export async function deleteContact(id: string): Promise<void> {
+  return request<void>(`/api/contacts/${id}`, { method: 'DELETE' });
+}
+
+export async function inviteContact(id: string): Promise<Contact> {
+  return request<Contact>(`/api/contacts/${id}/invite`, { method: 'POST' });
 }

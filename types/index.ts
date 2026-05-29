@@ -371,6 +371,45 @@ export interface OrganisationUpdateData {
   notes?: string | null;
 }
 
+// --- Contact ---
+
+export type ContactPortalStatus = 'contact_only' | 'invited' | 'active';
+
+export interface Contact {
+  id: string;
+  first_name: string;
+  last_name: string;
+  email: string | null;
+  phone: string | null;
+  role_title: string | null;
+  organisation_id: string | null;
+  portal_status: ContactPortalStatus;
+  user_id: string | null;
+  notes: string | null;
+  created_at: string;
+  updated_at?: string;
+}
+
+export interface ContactCreateData {
+  first_name: string;
+  last_name: string;
+  email?: string;
+  phone?: string;
+  role_title?: string;
+  organisation_id?: string;
+  notes?: string;
+}
+
+export interface ContactUpdateData {
+  first_name?: string;
+  last_name?: string;
+  email?: string | null;
+  phone?: string | null;
+  role_title?: string | null;
+  organisation_id?: string | null;
+  notes?: string | null;
+}
+
 // --- Module Config ---
 
 export interface ModuleConfig {

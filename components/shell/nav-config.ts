@@ -1,6 +1,6 @@
 export type UserRole = 'admin' | 'user';
 
-export type NavIconKey = 'home' | 'video' | 'briefcase' | 'users' | 'chart' | 'settings' | 'book' | 'file-check';
+export type NavIconKey = 'home' | 'video' | 'briefcase' | 'users' | 'user-check' | 'chart' | 'settings' | 'book' | 'file-check';
 
 export interface NavItem {
   label: string;
@@ -44,6 +44,12 @@ export const ADMIN_NAV: NavGroup[] = [
     title: 'Benutzer',
     items: [
       { label: 'Benutzer', href: '/users', icon: 'users' },
+    ],
+  },
+  {
+    title: 'Kontakte',
+    items: [
+      { label: 'Kontakte', href: '/contacts', icon: 'user-check' },
     ],
   },
   {
