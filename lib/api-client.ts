@@ -16,6 +16,12 @@ import type {
   WorkspaceMemberRole,
   WorkspaceUpdateData,
   ClusteredIdeasResponse,
+  Partner,
+  PartnerCreateData,
+  PartnerUpdateData,
+  Organisation,
+  OrganisationCreateData,
+  OrganisationUpdateData,
 } from '@/types';
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000';
@@ -249,4 +255,60 @@ export async function transferOwnership(workspaceId: string, targetUserId: strin
     method: 'POST',
     body: JSON.stringify({ target_user_id: targetUserId }),
   });
+}
+
+// --- Partners ---
+
+export async function listPartners(): Promise<Partner[]> {
+  return request<Partner[]>('/api/partners');
+}
+
+export async function createPartner(data: PartnerCreateData): Promise<Partner> {
+  return request<Partner>('/api/partners', {
+    method: 'POST',
+    body: JSON.stringify(data),
+  });
+}
+
+export async function getPartner(id: string): Promise<Partner> {
+  return request<Partner>(`/api/partners/${id}`);
+}
+
+export async function updatePartner(id: string, data: PartnerUpdateData): Promise<Partner> {
+  return request<Partner>(`/api/partners/${id}`, {
+    method: 'PATCH',
+    body: JSON.stringify(data),
+  });
+}
+
+export async function deletePartner(id: string): Promise<void> {
+  return request<void>(`/api/partners/${id}`, { method: 'DELETE' });
+}
+
+// --- Organisations ---
+
+export async function listOrganisations(): Promise<Organisation[]> {
+  return request<Organisation[]>('/api/organisations');
+}
+
+export async function createOrganisation(data: OrganisationCreateData): Promise<Organisation> {
+  return request<Organisation>('/api/organisations', {
+    method: 'POST',
+    body: JSON.stringify(data),
+  });
+}
+
+export async function getOrganisation(id: string): Promise<Organisation> {
+  return request<Organisation>(`/api/organisations/${id}`);
+}
+
+export async function updateOrganisation(id: string, data: OrganisationUpdateData): Promise<Organisation> {
+  return request<Organisation>(`/api/organisations/${id}`, {
+    method: 'PATCH',
+    body: JSON.stringify(data),
+  });
+}
+
+export async function deleteOrganisation(id: string): Promise<void> {
+  return request<void>(`/api/organisations/${id}`, { method: 'DELETE' });
 }

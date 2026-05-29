@@ -315,6 +315,62 @@ export interface WorkspaceInvite {
   created_at: string;
 }
 
+// --- Partner ---
+
+export interface Partner {
+  id: string;
+  name: string;
+  slug: string;
+  contact_email: string | null;
+  website: string | null;
+  notes: string | null;
+  created_at: string;
+  updated_at?: string;
+}
+
+export interface PartnerCreateData {
+  name: string;
+  slug?: string;
+  contact_email?: string;
+  website?: string;
+  notes?: string;
+}
+
+export interface PartnerUpdateData {
+  name?: string;
+  contact_email?: string | null;
+  website?: string | null;
+  notes?: string | null;
+}
+
+// --- Organisation ---
+
+export interface Organisation {
+  id: string;
+  name: string;
+  slug: string;
+  type: string;
+  contact_email: string | null;
+  notes: string | null;
+  created_at: string;
+  updated_at?: string;
+}
+
+export interface OrganisationCreateData {
+  name: string;
+  slug?: string;
+  type?: string;
+  contact_email?: string;
+  notes?: string;
+}
+
+export interface OrganisationUpdateData {
+  name?: string;
+  type?: string;
+  contact_email?: string | null;
+  notes?: string | null;
+}
+
 // --- Module Config ---
 
 export interface ModuleConfig {
