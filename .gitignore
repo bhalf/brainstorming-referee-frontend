@@ -59,3 +59,4 @@ data_prepare.html
 survey_analysis.html
 bachelorarbeit.md
 generate_thesis.py
+.env*.local
