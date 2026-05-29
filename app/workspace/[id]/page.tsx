@@ -9,7 +9,9 @@ import {
   updateMemberRole,
   removeMember,
   transferOwnership,
+  deleteWorkspace,
 } from '@/lib/api-client';
+import { FormField, FormInput, FormSelect } from '@/components/ui/form-field';
 import type { Session, Workspace, WorkspaceMember, WorkspaceMemberRole } from '@/types';
 
 type SidebarTab = 'sessions' | 'members' | 'settings';
@@ -87,28 +89,21 @@ function InviteModal({ workspaceId, onClose, onInvited }: {
           </div>
         ) : (
           <form onSubmit={handleSubmit} className="space-y-4">
-            <div>
-              <label className="block text-sm font-medium text-[var(--text-secondary)] mb-2">E-Mail</label>
-              <input
+            <FormField label="E-Mail">
+              <FormInput
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="name@beispiel.ch"
-                className="input-glass"
                 required
               />
-            </div>
-            <div>
-              <label className="block text-sm font-medium text-[var(--text-secondary)] mb-2">Rolle</label>
-              <select
-                value={role}
-                onChange={(e) => setRole(e.target.value as WorkspaceMemberRole)}
-                className="select-glass"
-              >
+            </FormField>
+            <FormField label="Rolle">
+              <FormSelect value={role} onChange={(e) => setRole(e.target.value as WorkspaceMemberRole)}>
                 <option value="member">Mitglied</option>
                 <option value="admin">Admin</option>
-              </select>
-            </div>
+              </FormSelect>
+            </FormField>
             {error && <p className="text-sm text-rose-400">{error}</p>}
             <div className="flex gap-3">
               <button type="button" onClick={onClose} className="btn-glass flex-1 py-2.5 text-sm">Abbrechen</button>
@@ -213,6 +208,18 @@ export default function WorkspaceDashboardPage() {
       action: async () => {
         await removeMember(workspaceId, member.user_id);
         await loadData();
+      },
+    });
+  };
+
+  const handleDeleteWorkspace = () => {
+    setConfirmAction({
+      title: 'Workspace löschen',
+      message: `Sind Sie sicher? Der Workspace "${workspace?.name}" und alle zugehörigen Daten (Sessions, Mitglieder, Einladungen) werden unwiderruflich gelöscht.`,
+      destructive: true,
+      action: async () => {
+        await deleteWorkspace(workspaceId);
+        router.push('/dashboard');
       },
     });
   };
@@ -504,6 +511,21 @@ export default function WorkspaceDashboardPage() {
                     Max. {workspace.max_participants_per_session} Teilnehmer pro Session
                   </p>
                 </div>
+
+                {myRole === 'owner' && (
+                  <div className="glass-sm p-5 border border-rose-500/20 space-y-3">
+                    <h2 className="text-sm font-semibold text-rose-400">Gefahrenzone</h2>
+                    <p className="text-xs text-[var(--text-tertiary)]">
+                      Das Löschen des Workspace entfernt alle Sessions, Mitglieder und Daten unwiderruflich.
+                    </p>
+                    <button
+                      onClick={handleDeleteWorkspace}
+                      className="text-sm px-4 py-2 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 border border-rose-500/20 transition-all font-medium"
+                    >
+                      Workspace löschen
+                    </button>
+                  </div>
+                )}
               </div>
             )}
           </div>

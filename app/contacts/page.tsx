@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useCallback } from 'react';
 import { listContacts, listOrganisations, createContact, inviteContact } from '@/lib/api-client';
+import { FormField, FormInput, FormSelect } from '@/components/ui/form-field';
 import type { Contact, Organisation, ContactCreateData } from '@/types';
 
 const STATUS_CHIP: Record<string, string> = {
@@ -65,81 +66,58 @@ function CreateContactModal({
         <h3 className="text-lg font-bold mb-5">Kontakt hinzufügen</h3>
         <form onSubmit={handleSubmit} className="space-y-4">
           <div className="grid grid-cols-2 gap-3">
-            <div>
-              <label className="block text-sm font-medium text-[var(--text-secondary)] mb-2">Vorname *</label>
-              <input
+            <FormField label="Vorname *">
+              <FormInput
                 type="text"
                 value={firstName}
                 onChange={(e) => setFirstName(e.target.value)}
                 placeholder="Max"
-                className="input-glass"
                 required
                 autoFocus
               />
-            </div>
-            <div>
-              <label className="block text-sm font-medium text-[var(--text-secondary)] mb-2">Nachname *</label>
-              <input
+            </FormField>
+            <FormField label="Nachname *">
+              <FormInput
                 type="text"
                 value={lastName}
                 onChange={(e) => setLastName(e.target.value)}
                 placeholder="Mustermann"
-                className="input-glass"
                 required
               />
-            </div>
+            </FormField>
           </div>
-          <div>
-            <label className="block text-sm font-medium text-[var(--text-secondary)] mb-2">
-              E-Mail <span className="text-[var(--text-tertiary)] font-normal">(optional)</span>
-            </label>
-            <input
+          <FormField label={<>E-Mail <span className="text-[var(--text-tertiary)] font-normal">(optional)</span></>}>
+            <FormInput
               type="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="max@beispiel.ch"
-              className="input-glass"
             />
-          </div>
-          <div>
-            <label className="block text-sm font-medium text-[var(--text-secondary)] mb-2">
-              Telefon <span className="text-[var(--text-tertiary)] font-normal">(optional)</span>
-            </label>
-            <input
+          </FormField>
+          <FormField label={<>Telefon <span className="text-[var(--text-tertiary)] font-normal">(optional)</span></>}>
+            <FormInput
               type="tel"
               value={phone}
               onChange={(e) => setPhone(e.target.value)}
               placeholder="+41 79 000 00 00"
-              className="input-glass"
             />
-          </div>
-          <div>
-            <label className="block text-sm font-medium text-[var(--text-secondary)] mb-2">
-              Funktion <span className="text-[var(--text-tertiary)] font-normal">(optional)</span>
-            </label>
-            <input
+          </FormField>
+          <FormField label={<>Funktion <span className="text-[var(--text-tertiary)] font-normal">(optional)</span></>}>
+            <FormInput
               type="text"
               value={roleTitle}
               onChange={(e) => setRoleTitle(e.target.value)}
               placeholder="z.B. Projektleiterin"
-              className="input-glass"
             />
-          </div>
-          <div>
-            <label className="block text-sm font-medium text-[var(--text-secondary)] mb-2">
-              Organisation <span className="text-[var(--text-tertiary)] font-normal">(optional)</span>
-            </label>
-            <select
-              value={organisationId}
-              onChange={(e) => setOrganisationId(e.target.value)}
-              className="select-glass"
-            >
+          </FormField>
+          <FormField label={<>Organisation <span className="text-[var(--text-tertiary)] font-normal">(optional)</span></>}>
+            <FormSelect value={organisationId} onChange={(e) => setOrganisationId(e.target.value)}>
               <option value="">— Keine —</option>
               {organisations.map((org) => (
                 <option key={org.id} value={org.id}>{org.name}</option>
               ))}
-            </select>
-          </div>
+            </FormSelect>
+          </FormField>
           {error && <p className="text-sm text-rose-400">{error}</p>}
           <div className="flex gap-3 pt-1">
             <button type="button" onClick={onClose} className="btn-glass flex-1 py-2.5 text-sm">Abbrechen</button>

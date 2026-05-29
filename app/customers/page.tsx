@@ -3,6 +3,7 @@
 import { useState, useEffect, useCallback } from 'react';
 import { useRouter } from 'next/navigation';
 import { listWorkspaces, createWorkspace } from '@/lib/api-client';
+import { FormField, FormInput } from '@/components/ui/form-field';
 import type { Workspace } from '@/types';
 
 const PLAN_LABELS: Record<string, { label: string; badge: string }> = {
@@ -46,42 +47,33 @@ function CreateCustomerModal({ onClose, onCreated }: { onClose: () => void; onCr
       <div className="glass p-6 rounded-2xl max-w-md w-full mx-4">
         <h3 className="text-lg font-bold mb-5">Neuer Kunde</h3>
         <form onSubmit={handleSubmit} className="space-y-4">
-          <div>
-            <label className="block text-sm font-medium text-[var(--text-secondary)] mb-2">Name *</label>
-            <input
+          <FormField label="Name *">
+            <FormInput
               type="text"
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="z.B. Acme GmbH"
-              className="input-glass"
               required
               autoFocus
             />
-          </div>
-          <div>
-            <label className="block text-sm font-medium text-[var(--text-secondary)] mb-2">
-              Slug <span className="text-[var(--text-tertiary)] font-normal">(optional)</span>
-            </label>
-            <input
+          </FormField>
+          <FormField label={<>Slug <span className="text-[var(--text-tertiary)] font-normal">(optional)</span></>}>
+            <FormInput
               type="text"
               value={slug}
               onChange={(e) => setSlug(e.target.value.toLowerCase().replace(/[^a-z0-9-]/g, ''))}
               placeholder="acme-gmbh"
-              className="input-glass font-mono text-sm"
+              className="font-mono text-sm"
             />
-          </div>
-          <div>
-            <label className="block text-sm font-medium text-[var(--text-secondary)] mb-2">
-              Owner E-Mail <span className="text-[var(--text-tertiary)] font-normal">(optional)</span>
-            </label>
-            <input
+          </FormField>
+          <FormField label={<>Owner E-Mail <span className="text-[var(--text-tertiary)] font-normal">(optional)</span></>}>
+            <FormInput
               type="email"
               value={ownerEmail}
               onChange={(e) => setOwnerEmail(e.target.value)}
               placeholder="kontakt@acme.ch"
-              className="input-glass"
             />
-          </div>
+          </FormField>
           {error && <p className="text-sm text-rose-400">{error}</p>}
           <div className="flex gap-3 pt-1">
             <button type="button" onClick={onClose} className="btn-glass flex-1 py-2.5 text-sm">Abbrechen</button>

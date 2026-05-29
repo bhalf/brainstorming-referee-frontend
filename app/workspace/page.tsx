@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { createWorkspace } from '@/lib/api-client';
+import { FormField, FormInput } from '@/components/ui/form-field';
 
 export default function WorkspaceLandingPage() {
   const router = useRouter();
@@ -49,35 +50,28 @@ export default function WorkspaceLandingPage() {
         </div>
 
         <form onSubmit={handleSubmit} className="glass p-6 space-y-5">
-          <div>
-            <label className="block text-sm font-medium text-[var(--text-secondary)] mb-2">
-              Workspace-Name
-            </label>
-            <input
+          <FormField label="Workspace-Name">
+            <FormInput
               type="text"
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="z.B. Innovation Lab"
-              className="input-glass"
               required
             />
-          </div>
+          </FormField>
 
-          <div>
-            <label className="block text-sm font-medium text-[var(--text-secondary)] mb-2">
-              URL-Slug <span className="text-[var(--text-tertiary)] font-normal">(optional)</span>
-            </label>
-            <input
+          <FormField label={<>URL-Slug <span className="text-[var(--text-tertiary)] font-normal">(optional)</span></>}>
+            <FormInput
               type="text"
               value={slug}
               onChange={(e) => setSlug(e.target.value.toLowerCase().replace(/[^a-z0-9-]/g, ''))}
               placeholder="innovation-lab"
-              className="input-glass font-mono text-sm"
+              className="font-mono text-sm"
             />
-            <p className="text-xs text-[var(--text-tertiary)] mt-1.5">
+            <p className="text-xs text-[var(--text-tertiary)]">
               Wird automatisch generiert wenn leer gelassen.
             </p>
-          </div>
+          </FormField>
 
           {error && (
             <div className="glass-sm p-3 border-rose-500/20 bg-rose-500/5">

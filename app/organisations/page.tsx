@@ -3,6 +3,7 @@
 import { useState, useEffect, useCallback } from 'react';
 import { useRouter } from 'next/navigation';
 import { listOrganisations, createOrganisation } from '@/lib/api-client';
+import { FormField, FormInput, FormSelect } from '@/components/ui/form-field';
 import type { Organisation } from '@/types';
 
 const TYPE_LABELS: Record<string, string> = {
@@ -53,47 +54,33 @@ function CreateOrganisationModal({ onClose, onCreated }: { onClose: () => void; 
       <div className="glass p-6 rounded-2xl max-w-md w-full mx-4">
         <h3 className="text-lg font-bold mb-5">Organisation hinzufügen</h3>
         <form onSubmit={handleSubmit} className="space-y-4">
-          <div>
-            <label className="block text-sm font-medium text-[var(--text-secondary)] mb-2">Name *</label>
-            <input
+          <FormField label="Name *">
+            <FormInput
               type="text"
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="z.B. Universität Zürich"
-              className="input-glass"
               required
               autoFocus
             />
-          </div>
-          <div>
-            <label className="block text-sm font-medium text-[var(--text-secondary)] mb-2">Typ</label>
-            <select
-              value={type}
-              onChange={(e) => setType(e.target.value)}
-              className="select-glass"
-            >
+          </FormField>
+          <FormField label="Typ">
+            <FormSelect value={type} onChange={(e) => setType(e.target.value)}>
               <option value="internal">Intern</option>
               <option value="external">Extern</option>
               <option value="government">Behörde</option>
               <option value="academic">Akademisch</option>
-            </select>
-          </div>
-          <div>
-            <label className="block text-sm font-medium text-[var(--text-secondary)] mb-2">
-              Kontakt E-Mail <span className="text-[var(--text-tertiary)] font-normal">(optional)</span>
-            </label>
-            <input
+            </FormSelect>
+          </FormField>
+          <FormField label={<>Kontakt E-Mail <span className="text-[var(--text-tertiary)] font-normal">(optional)</span></>}>
+            <FormInput
               type="email"
               value={contactEmail}
               onChange={(e) => setContactEmail(e.target.value)}
               placeholder="kontakt@organisation.ch"
-              className="input-glass"
             />
-          </div>
-          <div>
-            <label className="block text-sm font-medium text-[var(--text-secondary)] mb-2">
-              Notizen <span className="text-[var(--text-tertiary)] font-normal">(optional)</span>
-            </label>
+          </FormField>
+          <FormField label={<>Notizen <span className="text-[var(--text-tertiary)] font-normal">(optional)</span></>}>
             <textarea
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
@@ -101,7 +88,7 @@ function CreateOrganisationModal({ onClose, onCreated }: { onClose: () => void; 
               className="input-glass resize-none"
               rows={3}
             />
-          </div>
+          </FormField>
           {error && <p className="text-sm text-rose-400">{error}</p>}
           <div className="flex gap-3 pt-1">
             <button type="button" onClick={onClose} className="btn-glass flex-1 py-2.5 text-sm">Abbrechen</button>

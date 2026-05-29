@@ -9,6 +9,7 @@ import {
   inviteMember,
   removeMember,
 } from '@/lib/api-client';
+import { FormField, FormInput, FormSelect } from '@/components/ui/form-field';
 import type { Workspace, WorkspaceMember, Session, WorkspaceUpdateData } from '@/types';
 
 type Tab = 'info' | 'sessions' | 'kontakte';
@@ -77,61 +78,46 @@ function EditModal({
       <div className="glass p-6 rounded-2xl max-w-lg w-full mx-4 max-h-[90vh] overflow-y-auto">
         <h3 className="text-lg font-bold mb-5">Kunde bearbeiten</h3>
         <form onSubmit={handleSubmit} className="space-y-4">
-          <div>
-            <label className="block text-sm font-medium text-[var(--text-secondary)] mb-2">Name</label>
-            <input
+          <FormField label="Name">
+            <FormInput
               type="text"
               value={name}
               onChange={(e) => setName(e.target.value)}
-              className="input-glass"
               required
             />
-          </div>
-          <div>
-            <label className="block text-sm font-medium text-[var(--text-secondary)] mb-2">Plan</label>
-            <select
-              value={plan}
-              onChange={(e) => setPlan(e.target.value as Workspace['plan'])}
-              className="select-glass"
-            >
+          </FormField>
+          <FormField label="Plan">
+            <FormSelect value={plan} onChange={(e) => setPlan(e.target.value as Workspace['plan'])}>
               {PLAN_OPTIONS.map((opt) => (
                 <option key={opt.value} value={opt.value}>{opt.label}</option>
               ))}
-            </select>
-          </div>
-          <div>
-            <label className="block text-sm font-medium text-[var(--text-secondary)] mb-2">
-              Billing E-Mail <span className="text-[var(--text-tertiary)] font-normal">(optional)</span>
-            </label>
-            <input
+            </FormSelect>
+          </FormField>
+          <FormField label={<>Billing E-Mail <span className="text-[var(--text-tertiary)] font-normal">(optional)</span></>}>
+            <FormInput
               type="email"
               value={billingEmail}
               onChange={(e) => setBillingEmail(e.target.value)}
               placeholder="billing@kunde.ch"
-              className="input-glass"
             />
-          </div>
+          </FormField>
           <div className="grid grid-cols-2 gap-3">
-            <div>
-              <label className="block text-sm font-medium text-[var(--text-secondary)] mb-2">Max Sessions/Monat</label>
-              <input
+            <FormField label="Max Sessions/Monat">
+              <FormInput
                 type="number"
                 min={0}
                 value={maxSessions}
                 onChange={(e) => setMaxSessions(Number(e.target.value))}
-                className="input-glass"
               />
-            </div>
-            <div>
-              <label className="block text-sm font-medium text-[var(--text-secondary)] mb-2">Max Teilnehmer</label>
-              <input
+            </FormField>
+            <FormField label="Max Teilnehmer">
+              <FormInput
                 type="number"
                 min={1}
                 value={maxParticipants}
                 onChange={(e) => setMaxParticipants(Number(e.target.value))}
-                className="input-glass"
               />
-            </div>
+            </FormField>
           </div>
           {error && <p className="text-sm text-rose-400">{error}</p>}
           <div className="flex gap-3 pt-2">
@@ -188,10 +174,9 @@ function InviteModal({ workspaceId, onClose, onDone }: { workspaceId: string; on
           </div>
         ) : (
           <form onSubmit={handleSubmit} className="space-y-4">
-            <div>
-              <label className="block text-sm font-medium text-[var(--text-secondary)] mb-2">E-Mail</label>
-              <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} className="input-glass" required />
-            </div>
+            <FormField label="E-Mail">
+              <FormInput type="email" value={email} onChange={(e) => setEmail(e.target.value)} required />
+            </FormField>
             {error && <p className="text-sm text-rose-400">{error}</p>}
             <div className="flex gap-3">
               <button type="button" onClick={onClose} className="btn-glass flex-1 py-2.5 text-sm">Abbrechen</button>

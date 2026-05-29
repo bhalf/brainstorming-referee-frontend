@@ -3,6 +3,7 @@
 import { useState, useMemo } from 'react';
 import { useParams, useRouter } from 'next/navigation';
 import { joinSession } from '@/lib/api-client';
+import { FormField, FormInput } from '@/components/ui/form-field';
 
 export default function JoinPage() {
   const params = useParams();
@@ -88,9 +89,8 @@ export default function JoinPage() {
 
         {/* Form */}
         <form onSubmit={handleJoin} className="space-y-4">
-          <div>
-            <label className="block text-sm font-medium text-[var(--text-secondary)] mb-2">Dein Name</label>
-            <input
+          <FormField label="Dein Name">
+            <FormInput
               type="text"
               value={displayName}
               onChange={(e) => setDisplayName(e.target.value.slice(0, 30))}
@@ -98,10 +98,10 @@ export default function JoinPage() {
               autoFocus
               maxLength={30}
               minLength={2}
-              className="input-glass text-center text-lg"
+              className="text-center text-lg"
               required
             />
-          </div>
+          </FormField>
 
           {error && (
             <div className="glass-sm p-3 border-rose-500/20 bg-rose-500/5 animate-fade-in">

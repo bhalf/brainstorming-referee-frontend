@@ -3,6 +3,7 @@
 import { useState, useEffect, useCallback } from 'react';
 import { useParams, useRouter } from 'next/navigation';
 import { getPartner, updatePartner, deletePartner } from '@/lib/api-client';
+import { FormField, FormInput } from '@/components/ui/form-field';
 import type { Partner, PartnerUpdateData } from '@/types';
 
 function EditModal({
@@ -49,44 +50,31 @@ function EditModal({
       <div className="glass p-6 rounded-2xl max-w-lg w-full mx-4 max-h-[90vh] overflow-y-auto">
         <h3 className="text-lg font-bold mb-5">Partner bearbeiten</h3>
         <form onSubmit={handleSubmit} className="space-y-4">
-          <div>
-            <label className="block text-sm font-medium text-[var(--text-secondary)] mb-2">Name</label>
-            <input
+          <FormField label="Name">
+            <FormInput
               type="text"
               value={name}
               onChange={(e) => setName(e.target.value)}
-              className="input-glass"
               required
             />
-          </div>
-          <div>
-            <label className="block text-sm font-medium text-[var(--text-secondary)] mb-2">
-              Kontakt E-Mail <span className="text-[var(--text-tertiary)] font-normal">(optional)</span>
-            </label>
-            <input
+          </FormField>
+          <FormField label={<>Kontakt E-Mail <span className="text-[var(--text-tertiary)] font-normal">(optional)</span></>}>
+            <FormInput
               type="email"
               value={contactEmail}
               onChange={(e) => setContactEmail(e.target.value)}
               placeholder="kontakt@partner.ch"
-              className="input-glass"
             />
-          </div>
-          <div>
-            <label className="block text-sm font-medium text-[var(--text-secondary)] mb-2">
-              Website <span className="text-[var(--text-tertiary)] font-normal">(optional)</span>
-            </label>
-            <input
+          </FormField>
+          <FormField label={<>Website <span className="text-[var(--text-tertiary)] font-normal">(optional)</span></>}>
+            <FormInput
               type="url"
               value={website}
               onChange={(e) => setWebsite(e.target.value)}
               placeholder="https://partner.ch"
-              className="input-glass"
             />
-          </div>
-          <div>
-            <label className="block text-sm font-medium text-[var(--text-secondary)] mb-2">
-              Notizen <span className="text-[var(--text-tertiary)] font-normal">(optional)</span>
-            </label>
+          </FormField>
+          <FormField label={<>Notizen <span className="text-[var(--text-tertiary)] font-normal">(optional)</span></>}>
             <textarea
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
@@ -94,7 +82,7 @@ function EditModal({
               className="input-glass resize-none"
               rows={3}
             />
-          </div>
+          </FormField>
           {error && <p className="text-sm text-rose-400">{error}</p>}
           <div className="flex gap-3 pt-2">
             <button type="button" onClick={onClose} className="btn-glass flex-1 py-2.5 text-sm">Abbrechen</button>
