@@ -277,7 +277,7 @@ export interface Workspace {
   id: string;
   name: string;
   slug: string;
-  plan: 'trial' | 'starter' | 'professional' | 'academic' | 'enterprise';
+  plan: 'trial' | 'starter' | 'professional' | 'academic' | 'enterprise' | 'inactive';
   owner_id: string | null;
   max_sessions_per_month: number;
   sessions_this_month: number;
@@ -285,6 +285,14 @@ export interface Workspace {
   billing_email: string | null;
   created_at: string;
   updated_at?: string;
+}
+
+export interface WorkspaceUpdateData {
+  name?: string;
+  plan?: Workspace['plan'];
+  billing_email?: string | null;
+  max_sessions_per_month?: number;
+  max_participants_per_session?: number;
 }
 
 export interface WorkspaceMember {

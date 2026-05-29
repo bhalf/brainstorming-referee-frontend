@@ -31,6 +31,12 @@ export const ADMIN_NAV: NavGroup[] = [
     ],
   },
   {
+    title: 'Admin',
+    items: [
+      { label: 'Kunden', href: '/admin/customers', icon: 'briefcase' },
+    ],
+  },
+  {
     title: 'System',
     items: [
       { label: 'Interview-Analyse', href: '/interview-analysis', icon: 'chart' },

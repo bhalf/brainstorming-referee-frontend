@@ -14,6 +14,7 @@ import type {
   Workspace,
   WorkspaceMember,
   WorkspaceMemberRole,
+  WorkspaceUpdateData,
   ClusteredIdeasResponse,
 } from '@/types';
 
@@ -171,7 +172,22 @@ export async function getIdeaClusters(sessionId: string): Promise<ClusteredIdeas
 
 // --- Workspaces ---
 
-export async function createWorkspace(data: { name: string; slug?: string }): Promise<Workspace> {
+export async function listWorkspaces(params?: { limit?: number; offset?: number }): Promise<Workspace[]> {
+  const query = new URLSearchParams();
+  if (params?.limit) query.set('limit', String(params.limit));
+  if (params?.offset) query.set('offset', String(params.offset));
+  const qs = query.toString();
+  return request<Workspace[]>(`/api/workspaces${qs ? `?${qs}` : ''}`);
+}
+
+export async function updateWorkspace(id: string, data: WorkspaceUpdateData): Promise<Workspace> {
+  return request<Workspace>(`/api/workspaces/${id}`, {
+    method: 'PATCH',
+    body: JSON.stringify(data),
+  });
+}
+
+export async function createWorkspace(data: { name: string; slug?: string; owner_email?: string; owner_display_name?: string }): Promise<Workspace> {
   return request<Workspace>('/api/workspaces', {
     method: 'POST',
     body: JSON.stringify(data),
