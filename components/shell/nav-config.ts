@@ -19,28 +19,38 @@ export const ADMIN_NAV: NavGroup[] = [
   {
     title: 'Operate',
     items: [
-      { label: 'Dashboard', href: '/dashboard', icon: 'home' },
-      { label: 'Sessions', href: '/', icon: 'video' },
+      { label: 'Sessions', href: '/sessions', icon: 'video' },
     ],
   },
   {
-    title: 'People',
+    title: 'Kunden',
     items: [
-      { label: 'Workspaces', href: '/workspace', icon: 'briefcase' },
-      { label: 'Mitglieder', href: '/workspace', icon: 'users' },
+      { label: 'Kunden', href: '/customers', icon: 'briefcase' },
     ],
   },
   {
-    title: 'Admin',
+    title: 'Partner',
     items: [
-      { label: 'Kunden', href: '/admin/customers', icon: 'briefcase' },
+      { label: 'Partner', href: '/partners', icon: 'users' },
+    ],
+  },
+  {
+    title: 'Organisationen',
+    items: [
+      { label: 'Organisationen', href: '/organisations', icon: 'home' },
+    ],
+  },
+  {
+    title: 'Benutzer',
+    items: [
+      { label: 'Benutzer', href: '/users', icon: 'users' },
     ],
   },
   {
     title: 'System',
     items: [
       { label: 'Interview-Analyse', href: '/interview-analysis', icon: 'chart' },
-      { label: 'Einstellungen', href: '/admin', icon: 'settings' },
+      { label: 'Einstellungen', href: '/settings', icon: 'settings' },
     ],
   },
 ];
@@ -49,7 +59,7 @@ export const USER_NAV: NavGroup[] = [
   {
     title: 'Mein Bereich',
     items: [
-      { label: 'Dashboard', href: '/dashboard', icon: 'home' },
+      { label: 'Sessions', href: '/sessions', icon: 'video' },
     ],
   },
   {
