@@ -12,6 +12,8 @@ import {
   deleteWorkspace,
 } from '@/lib/api-client';
 import { FormField, FormInput, FormSelect } from '@/components/ui/form-field';
+import { ActionErrorMessage } from '@/components/ui/action-error-message';
+import { useServerAction } from '@/lib/shared/use-server-action';
 import type { Session, Workspace, WorkspaceMember, WorkspaceMemberRole } from '@/types';
 
 type SidebarTab = 'sessions' | 'members' | 'settings';
@@ -43,24 +45,17 @@ function InviteModal({ workspaceId, onClose, onInvited }: {
   const [email, setEmail] = useState('');
   const [role, setRole] = useState<WorkspaceMemberRole>('member');
   const [inviteUrl, setInviteUrl] = useState<string | null>(null);
-  const [submitting, setSubmitting] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const { pending: submitting, error, run } = useServerAction('Einladung fehlgeschlagen');
   const [copied, setCopied] = useState(false);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!email.trim()) return;
-    setSubmitting(true);
-    setError(null);
-    try {
+    await run(async () => {
       const result = await inviteMember(workspaceId, { email: email.trim(), role });
       setInviteUrl(result.invite_url);
       onInvited();
-    } catch (err) {
-      setError(err instanceof Error ? err.message : 'Einladung fehlgeschlagen');
-    } finally {
-      setSubmitting(false);
-    }
+    });
   };
 
   const handleCopy = async () => {
@@ -104,7 +99,7 @@ function InviteModal({ workspaceId, onClose, onInvited }: {
                 <option value="admin">Admin</option>
               </FormSelect>
             </FormField>
-            {error && <p className="text-sm text-rose-400">{error}</p>}
+            <ActionErrorMessage error={error} />
             <div className="flex gap-3">
               <button type="button" onClick={onClose} className="btn-glass flex-1 py-2.5 text-sm">Abbrechen</button>
               <button type="submit" disabled={submitting || !email.trim()} className="btn-primary flex-1 py-2.5 text-sm">
@@ -176,7 +171,7 @@ export default function WorkspaceDashboardPage() {
       setWorkspace(ws);
       setSessions(sess);
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Workspace konnte nicht geladen werden');
+      setError(err instanceof Error ? err.message : 'Mandat konnte nicht geladen werden');
     } finally {
       setLoading(false);
     }
@@ -203,7 +198,7 @@ export default function WorkspaceDashboardPage() {
   const handleRemoveMember = (member: WorkspaceMember) => {
     setConfirmAction({
       title: 'Mitglied entfernen',
-      message: `Sind Sie sicher, dass Sie ${memberDisplayName(member)} aus dem Workspace entfernen möchten?`,
+      message: `Sind Sie sicher, dass Sie ${memberDisplayName(member)} aus dem Mandat entfernen möchten?`,
       destructive: true,
       action: async () => {
         await removeMember(workspaceId, member.user_id);
@@ -214,8 +209,8 @@ export default function WorkspaceDashboardPage() {
 
   const handleDeleteWorkspace = () => {
     setConfirmAction({
-      title: 'Workspace löschen',
-      message: `Sind Sie sicher? Der Workspace "${workspace?.name}" und alle zugehörigen Daten (Sessions, Mitglieder, Einladungen) werden unwiderruflich gelöscht.`,
+      title: 'Mandat löschen',
+      message: `Sind Sie sicher? Das Mandat "${workspace?.name}" und alle zugehörigen Daten (Sessions, Mitglieder, Einladungen) werden unwiderruflich gelöscht.`,
       destructive: true,
       action: async () => {
         await deleteWorkspace(workspaceId);
@@ -248,7 +243,7 @@ export default function WorkspaceDashboardPage() {
     return (
       <div className="min-h-screen bg-ambient flex items-center justify-center">
         <div className="text-center animate-fade-in">
-          <p className="text-rose-400 mb-4">{error || 'Workspace nicht gefunden'}</p>
+          <p className="text-rose-400 mb-4">{error || 'Mandat nicht gefunden'}</p>
           <button onClick={() => router.push('/dashboard')} className="btn-glass text-sm px-4 py-2">
             Zum Dashboard
           </button>
@@ -382,7 +377,7 @@ export default function WorkspaceDashboardPage() {
 
                 {sessions.length === 0 && (
                   <div className="text-center py-16">
-                    <p className="text-[var(--text-tertiary)] text-sm">Noch keine Sessions in diesem Workspace.</p>
+                    <p className="text-[var(--text-tertiary)] text-sm">Noch keine Sessions in diesem Mandat.</p>
                   </div>
                 )}
               </div>
@@ -480,7 +475,7 @@ export default function WorkspaceDashboardPage() {
             {activeTab === 'settings' && (
               <div className="space-y-6 max-w-lg">
                 <div className="glass-sm p-5 space-y-4">
-                  <h2 className="text-sm font-semibold text-[var(--text-secondary)]">Workspace-Informationen</h2>
+                  <h2 className="text-sm font-semibold text-[var(--text-secondary)]">Mandat-Informationen</h2>
                   <div>
                     <label className="block text-xs text-[var(--text-tertiary)] mb-1.5">Name</label>
                     <p className="text-sm text-[var(--text-primary)]">{workspace.name}</p>
@@ -516,13 +511,13 @@ export default function WorkspaceDashboardPage() {
                   <div className="glass-sm p-5 border border-rose-500/20 space-y-3">
                     <h2 className="text-sm font-semibold text-rose-400">Gefahrenzone</h2>
                     <p className="text-xs text-[var(--text-tertiary)]">
-                      Das Löschen des Workspace entfernt alle Sessions, Mitglieder und Daten unwiderruflich.
+                      Das Löschen des Mandats entfernt alle Sessions, Mitglieder und Daten unwiderruflich.
                     </p>
                     <button
                       onClick={handleDeleteWorkspace}
                       className="text-sm px-4 py-2 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 border border-rose-500/20 transition-all font-medium"
                     >
-                      Workspace löschen
+                      Mandat löschen
                     </button>
                   </div>
                 )}

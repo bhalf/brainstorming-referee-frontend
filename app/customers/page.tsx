@@ -4,6 +4,8 @@ import { useState, useEffect, useCallback } from 'react';
 import { useRouter } from 'next/navigation';
 import { listWorkspaces, createWorkspace } from '@/lib/api-client';
 import { FormField, FormInput } from '@/components/ui/form-field';
+import { ActionErrorMessage } from '@/components/ui/action-error-message';
+import { useServerAction } from '@/lib/shared/use-server-action';
 import type { Workspace } from '@/types';
 
 const PLAN_LABELS: Record<string, { label: string; badge: string }> = {
@@ -19,15 +21,12 @@ function CreateCustomerModal({ onClose, onCreated }: { onClose: () => void; onCr
   const [name, setName] = useState('');
   const [slug, setSlug] = useState('');
   const [ownerEmail, setOwnerEmail] = useState('');
-  const [submitting, setSubmitting] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const { pending: submitting, error, run } = useServerAction('Kunde konnte nicht erstellt werden');
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!name.trim()) return;
-    setSubmitting(true);
-    setError(null);
-    try {
+    await run(async () => {
       await createWorkspace({
         name: name.trim(),
         slug: slug.trim() || undefined,
@@ -35,11 +34,7 @@ function CreateCustomerModal({ onClose, onCreated }: { onClose: () => void; onCr
       });
       onCreated();
       onClose();
-    } catch (err) {
-      setError(err instanceof Error ? err.message : 'Kunde konnte nicht erstellt werden');
-    } finally {
-      setSubmitting(false);
-    }
+    });
   };
 
   return (
@@ -74,7 +69,7 @@ function CreateCustomerModal({ onClose, onCreated }: { onClose: () => void; onCr
               placeholder="kontakt@acme.ch"
             />
           </FormField>
-          {error && <p className="text-sm text-rose-400">{error}</p>}
+          <ActionErrorMessage error={error} />
           <div className="flex gap-3 pt-1">
             <button type="button" onClick={onClose} className="btn-glass flex-1 py-2.5 text-sm">Abbrechen</button>
             <button type="submit" disabled={submitting || !name.trim()} className="btn-primary flex-1 py-2.5 text-sm">

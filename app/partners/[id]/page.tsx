@@ -4,6 +4,8 @@ import { useState, useEffect, useCallback } from 'react';
 import { useParams, useRouter } from 'next/navigation';
 import { getPartner, updatePartner, deletePartner } from '@/lib/api-client';
 import { FormField, FormInput } from '@/components/ui/form-field';
+import { ActionErrorMessage } from '@/components/ui/action-error-message';
+import { useServerAction } from '@/lib/shared/use-server-action';
 import type { Partner, PartnerUpdateData } from '@/types';
 
 function EditModal({
@@ -19,14 +21,11 @@ function EditModal({
   const [contactEmail, setContactEmail] = useState(partner.contact_email ?? '');
   const [website, setWebsite] = useState(partner.website ?? '');
   const [notes, setNotes] = useState(partner.notes ?? '');
-  const [submitting, setSubmitting] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const { pending: submitting, error, run } = useServerAction('Fehler beim Speichern');
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setSubmitting(true);
-    setError(null);
-    try {
+    await run(async () => {
       const payload: PartnerUpdateData = {};
       if (name.trim() !== partner.name) payload.name = name.trim();
       if (contactEmail.trim() !== (partner.contact_email ?? '')) payload.contact_email = contactEmail.trim() || null;
@@ -38,11 +37,7 @@ function EditModal({
       const updated = await updatePartner(partner.id, payload);
       onSaved(updated);
       onClose();
-    } catch (err) {
-      setError(err instanceof Error ? err.message : 'Fehler beim Speichern');
-    } finally {
-      setSubmitting(false);
-    }
+    });
   };
 
   return (
@@ -83,7 +78,7 @@ function EditModal({
               rows={3}
             />
           </FormField>
-          {error && <p className="text-sm text-rose-400">{error}</p>}
+          <ActionErrorMessage error={error} />
           <div className="flex gap-3 pt-2">
             <button type="button" onClick={onClose} className="btn-glass flex-1 py-2.5 text-sm">Abbrechen</button>
             <button type="submit" disabled={submitting} className="btn-primary flex-1 py-2.5 text-sm">

@@ -1,20 +1,24 @@
 'use client';
 
 import { useState, useEffect, useCallback } from 'react';
-import { listContacts, listOrganisations, createContact, inviteContact } from '@/lib/api-client';
+import { listContacts, listOrganisations, createContact, inviteContactToPortal } from '@/lib/api-client';
 import { FormField, FormInput, FormSelect } from '@/components/ui/form-field';
+import { ActionErrorMessage } from '@/components/ui/action-error-message';
+import { useServerAction } from '@/lib/shared/use-server-action';
 import type { Contact, Organisation, ContactCreateData } from '@/types';
 
 const STATUS_CHIP: Record<string, string> = {
   contact_only: 'bg-white/5 text-[var(--text-tertiary)] border-white/10',
   invited: 'bg-amber-500/10 text-amber-400 border-amber-500/20',
   active: 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20',
+  disabled: 'bg-rose-500/10 text-rose-400/60 border-rose-500/20',
 };
 
 const STATUS_LABEL: Record<string, string> = {
   contact_only: 'Kein Portal',
   invited: 'Eingeladen',
   active: 'Aktiv',
+  disabled: 'Deaktiviert',
 };
 
 function CreateContactModal({
@@ -32,15 +36,12 @@ function CreateContactModal({
   const [phone, setPhone] = useState('');
   const [roleTitle, setRoleTitle] = useState('');
   const [organisationId, setOrganisationId] = useState('');
-  const [submitting, setSubmitting] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const { pending: submitting, error, run } = useServerAction('Kontakt konnte nicht erstellt werden');
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!firstName.trim() || !lastName.trim()) return;
-    setSubmitting(true);
-    setError(null);
-    try {
+    await run(async () => {
       const data: ContactCreateData = {
         first_name: firstName.trim(),
         last_name: lastName.trim(),
@@ -53,11 +54,7 @@ function CreateContactModal({
       await createContact(data);
       onCreated();
       onClose();
-    } catch (err) {
-      setError(err instanceof Error ? err.message : 'Kontakt konnte nicht erstellt werden');
-    } finally {
-      setSubmitting(false);
-    }
+    });
   };
 
   return (
@@ -118,7 +115,7 @@ function CreateContactModal({
               ))}
             </FormSelect>
           </FormField>
-          {error && <p className="text-sm text-rose-400">{error}</p>}
+          <ActionErrorMessage error={error} />
           <div className="flex gap-3 pt-1">
             <button type="button" onClick={onClose} className="btn-glass flex-1 py-2.5 text-sm">Abbrechen</button>
             <button
@@ -174,8 +171,14 @@ export default function ContactsPage() {
   const handleInvite = async (contact: Contact) => {
     setInviting(contact.id);
     try {
-      const updated = await inviteContact(contact.id);
-      setContacts((prev) => prev.map((c) => (c.id === updated.id ? updated : c)));
+      const updatedAccess = await inviteContactToPortal(contact.id);
+      setContacts((prev) =>
+        prev.map((c) =>
+          c.id === contact.id
+            ? { ...c, portal_status: 'invited', portal_access: updatedAccess }
+            : c,
+        ),
+      );
     } catch (err) {
       alert(err instanceof Error ? err.message : 'Einladung fehlgeschlagen');
     } finally {
@@ -224,11 +227,7 @@ export default function ContactsPage() {
           </div>
         )}
 
-        {error && (
-          <div className="glass-sm p-4 border-rose-500/20 bg-rose-500/5 animate-fade-in">
-            <p className="text-rose-400 text-sm">{error}</p>
-          </div>
-        )}
+        <ActionErrorMessage error={error} variant="card" />
 
         {!loading && !error && filtered.length === 0 && (
           <div className="text-center py-20 animate-fade-in">
@@ -255,6 +254,7 @@ export default function ContactsPage() {
                   {filtered.map((c) => {
                     const org = c.organisation_id ? orgById[c.organisation_id] : null;
                     const isInviting = inviting === c.id;
+                    const portalStatus = c.portal_access?.status ?? c.portal_status;
                     return (
                       <tr key={c.id} className="hover:bg-white/[0.03] transition-colors">
                         <td className="px-4 py-3.5">
@@ -283,19 +283,19 @@ export default function ContactsPage() {
                           {c.email || '—'}
                         </td>
                         <td className="px-4 py-3.5">
-                          <span className={`inline-flex items-center text-xs px-2.5 py-1 rounded-full border ${STATUS_CHIP[c.portal_status] ?? STATUS_CHIP.contact_only}`}>
-                            {STATUS_LABEL[c.portal_status] ?? c.portal_status}
+                          <span className={`inline-flex items-center text-xs px-2.5 py-1 rounded-full border ${STATUS_CHIP[portalStatus] ?? STATUS_CHIP.contact_only}`}>
+                            {STATUS_LABEL[portalStatus] ?? portalStatus}
                           </span>
                         </td>
                         <td className="px-4 py-3.5 text-right">
                           <div className="flex items-center justify-end gap-3">
-                            {c.portal_status === 'contact_only' && (
+                            {portalStatus === 'contact_only' && (
                               <button
                                 onClick={() => handleInvite(c)}
                                 disabled={isInviting}
                                 className="text-xs text-indigo-400 hover:text-indigo-300 transition-colors font-medium disabled:opacity-50"
                               >
-                                {isInviting ? 'Sende...' : 'Einladen'}
+                                {isInviting ? 'Sende...' : 'Zum Portal einladen'}
                               </button>
                             )}
                           </div>

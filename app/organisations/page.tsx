@@ -4,6 +4,8 @@ import { useState, useEffect, useCallback } from 'react';
 import { useRouter } from 'next/navigation';
 import { listOrganisations, createOrganisation } from '@/lib/api-client';
 import { FormField, FormInput, FormSelect } from '@/components/ui/form-field';
+import { ActionErrorMessage } from '@/components/ui/action-error-message';
+import { useServerAction } from '@/lib/shared/use-server-action';
 import type { Organisation } from '@/types';
 
 const TYPE_LABELS: Record<string, string> = {
@@ -25,15 +27,12 @@ function CreateOrganisationModal({ onClose, onCreated }: { onClose: () => void; 
   const [type, setType] = useState('internal');
   const [contactEmail, setContactEmail] = useState('');
   const [notes, setNotes] = useState('');
-  const [submitting, setSubmitting] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const { pending: submitting, error, run } = useServerAction('Organisation konnte nicht erstellt werden');
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!name.trim()) return;
-    setSubmitting(true);
-    setError(null);
-    try {
+    await run(async () => {
       await createOrganisation({
         name: name.trim(),
         type,
@@ -42,11 +41,7 @@ function CreateOrganisationModal({ onClose, onCreated }: { onClose: () => void; 
       });
       onCreated();
       onClose();
-    } catch (err) {
-      setError(err instanceof Error ? err.message : 'Organisation konnte nicht erstellt werden');
-    } finally {
-      setSubmitting(false);
-    }
+    });
   };
 
   return (
@@ -89,7 +84,7 @@ function CreateOrganisationModal({ onClose, onCreated }: { onClose: () => void; 
               rows={3}
             />
           </FormField>
-          {error && <p className="text-sm text-rose-400">{error}</p>}
+          <ActionErrorMessage error={error} />
           <div className="flex gap-3 pt-1">
             <button type="button" onClick={onClose} className="btn-glass flex-1 py-2.5 text-sm">Abbrechen</button>
             <button type="submit" disabled={submitting || !name.trim()} className="btn-primary flex-1 py-2.5 text-sm">
@@ -167,11 +162,7 @@ export default function OrganisationsPage() {
           </div>
         )}
 
-        {error && (
-          <div className="glass-sm p-4 border-rose-500/20 bg-rose-500/5 animate-fade-in">
-            <p className="text-rose-400 text-sm">{error}</p>
-          </div>
-        )}
+        <ActionErrorMessage error={error} variant="card" />
 
         {!loading && !error && filtered.length === 0 && (
           <div className="text-center py-20 animate-fade-in">

@@ -4,32 +4,25 @@ import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { createWorkspace } from '@/lib/api-client';
 import { FormField, FormInput } from '@/components/ui/form-field';
+import { ActionErrorMessage } from '@/components/ui/action-error-message';
+import { useServerAction } from '@/lib/shared/use-server-action';
 
 export default function WorkspaceLandingPage() {
   const router = useRouter();
   const [name, setName] = useState('');
   const [slug, setSlug] = useState('');
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const { pending: isSubmitting, error, run } = useServerAction('Mandat konnte nicht erstellt werden');
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!name.trim()) return;
-
-    setIsSubmitting(true);
-    setError(null);
-
-    try {
+    await run(async () => {
       const workspace = await createWorkspace({
         name: name.trim(),
         slug: slug.trim() || undefined,
       });
       router.push(`/workspace/${workspace.id}`);
-    } catch (err) {
-      setError(err instanceof Error ? err.message : 'Workspace konnte nicht erstellt werden');
-    } finally {
-      setIsSubmitting(false);
-    }
+    });
   };
 
   return (
@@ -43,14 +36,14 @@ export default function WorkspaceLandingPage() {
               <path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75" />
             </svg>
           </div>
-          <h1 className="text-2xl font-bold tracking-tight">Workspace erstellen</h1>
+          <h1 className="text-2xl font-bold tracking-tight">Mandat erstellen</h1>
           <p className="text-[var(--text-tertiary)] text-sm mt-2">
             Organisieren Sie Ihre Brainstorming-Sessions im Team.
           </p>
         </div>
 
         <form onSubmit={handleSubmit} className="glass p-6 space-y-5">
-          <FormField label="Workspace-Name">
+          <FormField label="Mandat-Name">
             <FormInput
               type="text"
               value={name}
@@ -73,11 +66,7 @@ export default function WorkspaceLandingPage() {
             </p>
           </FormField>
 
-          {error && (
-            <div className="glass-sm p-3 border-rose-500/20 bg-rose-500/5">
-              <p className="text-sm text-rose-400">{error}</p>
-            </div>
-          )}
+          <ActionErrorMessage error={error} variant="card" />
 
           <button
             type="submit"
@@ -89,7 +78,7 @@ export default function WorkspaceLandingPage() {
                 <span className="spinner w-4 h-4 border-white/30 border-t-white" />
                 Erstelle...
               </span>
-            ) : 'Workspace erstellen'}
+            ) : 'Mandat erstellen'}
           </button>
         </form>
 

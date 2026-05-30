@@ -10,6 +10,8 @@ import {
   removeMember,
 } from '@/lib/api-client';
 import { FormField, FormInput, FormSelect } from '@/components/ui/form-field';
+import { ActionErrorMessage } from '@/components/ui/action-error-message';
+import { useServerAction } from '@/lib/shared/use-server-action';
 import type { Workspace, WorkspaceMember, Session, WorkspaceUpdateData } from '@/types';
 
 type Tab = 'info' | 'sessions' | 'kontakte';
@@ -46,14 +48,11 @@ function EditModal({
   const [billingEmail, setBillingEmail] = useState(workspace.billing_email ?? '');
   const [maxSessions, setMaxSessions] = useState(workspace.max_sessions_per_month);
   const [maxParticipants, setMaxParticipants] = useState(workspace.max_participants_per_session);
-  const [submitting, setSubmitting] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const { pending: submitting, error, run } = useServerAction('Fehler beim Speichern');
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setSubmitting(true);
-    setError(null);
-    try {
+    await run(async () => {
       const payload: WorkspaceUpdateData = {};
       if (name.trim() !== workspace.name) payload.name = name.trim();
       if (plan !== workspace.plan) payload.plan = plan;
@@ -66,11 +65,7 @@ function EditModal({
       const updated = await updateWorkspace(workspace.id, payload);
       onSaved(updated);
       onClose();
-    } catch (err) {
-      setError(err instanceof Error ? err.message : 'Fehler beim Speichern');
-    } finally {
-      setSubmitting(false);
-    }
+    });
   };
 
   return (
@@ -119,7 +114,7 @@ function EditModal({
               />
             </FormField>
           </div>
-          {error && <p className="text-sm text-rose-400">{error}</p>}
+          <ActionErrorMessage error={error} />
           <div className="flex gap-3 pt-2">
             <button type="button" onClick={onClose} className="btn-glass flex-1 py-2.5 text-sm">Abbrechen</button>
             <button type="submit" disabled={submitting} className="btn-primary flex-1 py-2.5 text-sm">
@@ -135,23 +130,16 @@ function EditModal({
 function InviteModal({ workspaceId, onClose, onDone }: { workspaceId: string; onClose: () => void; onDone: () => void }) {
   const [email, setEmail] = useState('');
   const [inviteUrl, setInviteUrl] = useState<string | null>(null);
-  const [submitting, setSubmitting] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const { pending: submitting, error, run } = useServerAction('Einladung fehlgeschlagen');
   const [copied, setCopied] = useState(false);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setSubmitting(true);
-    setError(null);
-    try {
+    await run(async () => {
       const result = await inviteMember(workspaceId, { email: email.trim(), role: 'member' });
       setInviteUrl(result.invite_url);
       onDone();
-    } catch (err) {
-      setError(err instanceof Error ? err.message : 'Einladung fehlgeschlagen');
-    } finally {
-      setSubmitting(false);
-    }
+    });
   };
 
   return (
@@ -177,7 +165,7 @@ function InviteModal({ workspaceId, onClose, onDone }: { workspaceId: string; on
             <FormField label="E-Mail">
               <FormInput type="email" value={email} onChange={(e) => setEmail(e.target.value)} required />
             </FormField>
-            {error && <p className="text-sm text-rose-400">{error}</p>}
+            <ActionErrorMessage error={error} />
             <div className="flex gap-3">
               <button type="button" onClick={onClose} className="btn-glass flex-1 py-2.5 text-sm">Abbrechen</button>
               <button type="submit" disabled={submitting || !email.trim()} className="btn-primary flex-1 py-2.5 text-sm">
