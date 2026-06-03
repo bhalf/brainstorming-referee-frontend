@@ -7,8 +7,10 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
+    "lint:i18n": "node scripts/i18n/check-i18n.mjs",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "prepare": "node scripts/i18n/install-git-hooks.mjs"
   },
   "dependencies": {
     "@dagrejs/dagre": "^2.0.4",

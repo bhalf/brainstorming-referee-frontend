@@ -1,0 +1,490 @@
+{
+  "description": "Allowed pre-existing hardcoded UI literals in admin scope. New entries here require justification; the SWI-605 guard fails on any literal NOT listed here. Regenerate with `npm run lint:i18n -- --update`.",
+  "generatedAt": "2026-06-03",
+  "files": {
+    "app/admin/customers/[id]/page.tsx": [
+      "(optional)",
+      "Abbrechen",
+      "Aktiv",
+      "Bearbeiten",
+      "Beendet",
+      "Bestätigen",
+      "Billing E-Mail",
+      "Deaktivieren",
+      "E-Mail",
+      "Einladen",
+      "Einladungslink:",
+      "Entfernen",
+      "Erstellt",
+      "Kontakt einladen",
+      "Kontingente",
+      "Kunde bearbeiten",
+      "Kunden",
+      "Max Sessions/Monat",
+      "Max Teilnehmer",
+      "Max. Teilnehmer pro Session",
+      "Mitglieder",
+      "Name",
+      "Noch keine Mitglieder.",
+      "Noch keine Sessions in diesem Workspace.",
+      "Owner",
+      "Plan",
+      "Reaktivieren",
+      "Schliessen",
+      "Sessions diesen Monat",
+      "Slug",
+      "Workspace-Details",
+      "Zurück zur Liste",
+      "billing@kunde.ch",
+      "text-[var(--text-tertiary)] font-normal"
+    ],
+    "app/admin/ui-primitives/page.tsx": [
+      "Account is active",
+      "Bio",
+      "Consent",
+      "Deutsch",
+      "English",
+      "Form primitives",
+      "Name",
+      "Please choose a tier.",
+      "Promoted partner-wizard TextField.",
+      "Send the welcome email on activation",
+      "Shared Textarea.",
+      "Status",
+      "Tags",
+      "Tier",
+      "de"
+    ],
+    "components/contacts/contact-card.tsx": [
+      "Einladung zurückziehen",
+      "Erneut einladen",
+      "Zugang deaktivieren",
+      "Zugang reaktivieren",
+      "Zum Portal einladen"
+    ],
+    "components/form/DatePicker.tsx": [
+      "Next month",
+      "Previous month"
+    ],
+    "components/form/MultiSelect.tsx": [
+      "Remove"
+    ],
+    "components/form/TagInput.tsx": [
+      "Remove"
+    ],
+    "components/interview-analysis/AnswerCard.tsx": [
+      "&quot;",
+      ": &quot;",
+      "confidence_"
+    ],
+    "components/interview-analysis/AudioUploader.tsx": [
+      "MB —",
+      "audio_name_placeholder"
+    ],
+    "components/interview-analysis/ChatView.tsx": [
+      "chat_placeholder"
+    ],
+    "components/interview-analysis/CodeStatistics.tsx": [
+      "Code"
+    ],
+    "components/interview-analysis/CodebookPanel.tsx": [
+      "coding_add_code",
+      "coding_delete_code",
+      "coding_name_placeholder"
+    ],
+    "components/interview-analysis/CodingWorkspace.tsx": [
+      "&quot;",
+      "coding_search_codes"
+    ],
+    "components/interview-analysis/ComparisonView.tsx": [
+      "F",
+      "comparison_swap"
+    ],
+    "components/interview-analysis/DashboardView.tsx": [
+      "answers",
+      "dashboard_words_avg",
+      "interviews",
+      "questions"
+    ],
+    "components/interview-analysis/GroupComparisonView.tsx": [
+      "groups_swap"
+    ],
+    "components/interview-analysis/GuideEditor.tsx": [
+      "Beispiel: Einstieg 1. Erzählen Sie mir von Ihrem Hintergrund. 2. Wie sind Sie zu diesem Thema gekommen? Hauptteil 3. Was sind die grössten Herausforderungen? 4. Welche Lösungsansätze sehen Sie? ..."
+    ],
+    "components/interview-analysis/HeatmapView.tsx": [
+      "F",
+      "— F"
+    ],
+    "components/interview-analysis/LanguageToggle.tsx": [
+      "DE",
+      "EN"
+    ],
+    "components/interview-analysis/MatrixView.tsx": [
+      "&quot;",
+      "F",
+      "High",
+      "Interview",
+      "Low",
+      "Medium",
+      "matrix_move_tooltip",
+      "matrix_search_placeholder"
+    ],
+    "components/interview-analysis/PasswordGate.tsx": [
+      "pw_placeholder"
+    ],
+    "components/interview-analysis/PipelineControls.tsx": [
+      "pipeline_full_rebuild_title"
+    ],
+    "components/interview-analysis/ReportView.tsx": [
+      "&ldquo;",
+      "&rdquo;",
+      "F",
+      "Sentiment"
+    ],
+    "components/interview-analysis/TranscriptUploader.tsx": [
+      "KB —",
+      "transcript_name_placeholder",
+      "transcript_placeholder"
+    ],
+    "components/interview-analysis/UploadTab.tsx": [
+      "Interview",
+      "group_new_placeholder"
+    ],
+    "components/review/GoalsTab.tsx": [
+      "Abdeckung",
+      "Durchschnittliche Abdeckung (gewichtet)",
+      "Keine Ziele für diese Session definiert.",
+      "Relevanz",
+      "Verknüpfte Ideen (",
+      "Zielabdeckung",
+      "Zielen &ge;50% abgedeckt",
+      "von"
+    ],
+    "components/review/IdeaClusterView.tsx": [
+      "Ideen (",
+      "Ideen ·",
+      "Ideen-Übersicht",
+      "Klicke auf eine Idee, um verwandte Ideen hervorzuheben.",
+      "Themen",
+      "Weitere Ideen"
+    ],
+    "components/review/IdeasSummary.tsx": [
+      "Avg. Abstand",
+      "Beste 5-min Phase",
+      "Erste Idee nach",
+      "Ideen",
+      "Längste Pause",
+      "Verbindungen"
+    ],
+    "components/review/IdeasTab.tsx": [
+      "Avg. Abstand",
+      "Beste 5min Phase",
+      "Erste Idee nach",
+      "Ideen",
+      "Ideen-Timing",
+      "Keine Ideen in dieser Session extrahiert.",
+      "Längste Pause",
+      "Verbindung",
+      "Verbindungen",
+      "Ziel:",
+      "von"
+    ],
+    "components/review/IdeasTimelineChart.tsx": [
+      "#818cf8",
+      "Erweiterungen",
+      "Ideen in dieser Minute",
+      "Ideengeneration über Zeit",
+      "Intervention",
+      "Kumulativ",
+      "Kumulativ:",
+      "Minute",
+      "Neue",
+      "Unkategorisiert",
+      "Varianten",
+      "Verwandte",
+      "insideTopRight",
+      "nach Intervention"
+    ],
+    "components/review/InterventionPanel.tsx": [
+      "/ Nachher:",
+      "Durch Interventionen",
+      "Durchschnittlicher Impact (Vorher/Nachher)",
+      "Interventionen",
+      "Interventionen → Ideengeneration",
+      "Interventions-Verlauf",
+      "Keine Interventionen in dieser Session.",
+      "Metrik-Vergleich",
+      "Nach Ally",
+      "Nach Moderation",
+      "Nachher (verbessert)",
+      "Nachher (verschlechtert)",
+      "Nicht genügend Daten für Metrik-Vergleich",
+      "Recovery-Score:",
+      "Spontane Ideen",
+      "Trigger:",
+      "Vorher",
+      "Vorher:",
+      "ausgelöst",
+      "n="
+    ],
+    "components/review/MetricsTimelineChart.tsx": [
+      "Interventionen:",
+      "Metrik-Beschreibungen anzeigen",
+      "Nicht genügend Metrik-Daten für die Zeitverlaufsanzeige.",
+      "Partizipation",
+      "Semantik"
+    ],
+    "components/review/OverviewTab.tsx": [
+      "Dauer",
+      "Gesundheit",
+      "Ideen",
+      "Interventionen",
+      "Recovery:",
+      "Stärken",
+      "Verbesserungspotenzial",
+      "Zusammenfassung",
+      "x"
+    ],
+    "components/review/ParticipantBreakdown.tsx": [
+      "% · Turns:",
+      "Anwesend",
+      "Balance",
+      "Beiträge",
+      "Keine Teilnehmerdaten verfügbar.",
+      "Name",
+      "Redeanteil",
+      "Redeanteile",
+      "Redezeit",
+      "Redezeit (geschätzt)",
+      "Teilnehmer",
+      "Teilnehmer-Details",
+      "Volumen:",
+      "Wörter",
+      "Wörter gesamt",
+      "Wörter ·"
+    ],
+    "components/review/SessionKPIs.tsx": [
+      "Diversität",
+      "Exploration/Elaboration",
+      "Novelty-Rate",
+      "Partizipations-Balance",
+      "Partizipationsrisiko",
+      "Piggybacking",
+      "Seeds / Ideen",
+      "Session-Durchschnitte",
+      "Zielabdeckung"
+    ],
+    "components/review/StateDurationChart.tsx": [
+      "Gesamt",
+      "Keine Zustandsdaten verfügbar.",
+      "Zustandsverteilung"
+    ],
+    "components/review/TopicsTab.tsx": [
+      "(15 von",
+      "Dimensionen abgedeckt",
+      "Keine Themenanalyse für diese Session verfügbar.",
+      "Keine zugeordneten Segmente verfügbar.",
+      "Kernfrage",
+      "Off-Topic",
+      "Seg.",
+      "Segmente wurden früheren Themenversionen zugeordnet und sind hier nicht einzeln aufgelistet.",
+      "Segmente zugeordnet",
+      "Zugeordnete Segmente",
+      "angezeigt)",
+      "Ø Abdeckung"
+    ],
+    "components/review/TranscriptTab.tsx": [
+      "Alle",
+      "Interventionen",
+      "KI-Moderator",
+      "Keine Einträge gefunden.",
+      "Segmente,",
+      "Suche im Transkript..."
+    ],
+    "components/session/GoalsPanel.tsx": [
+      "Abdeckung",
+      "Durchschnittliche Wärme",
+      "Keine Gesprächsziele definiert",
+      "Wärme",
+      "Ziele-Übersicht"
+    ],
+    "components/session/InterventionOverlay.tsx": [
+      "@keyframes shrink { from { width: 100%; } to { width: 0%; } }",
+      "Eingriff zugestellt",
+      "Generiert Antwort...",
+      "Spricht..."
+    ],
+    "components/session/MetricsPanel.tsx": [
+      "Aktivität",
+      "Balance",
+      "Beteiligung",
+      "Cluster-Anzahl",
+      "Danach live via Realtime",
+      "Details",
+      "Dominanz-Streak",
+      "Eingriffe",
+      "Erste Metriken erscheinen nach ~30 Sekunden...",
+      "Expl.",
+      "Exploration vs. Vertiefung",
+      "Formel-Scores",
+      "Gesamt-Session",
+      "Hoover (Volumen)",
+      "Ideen/min",
+      "Ideenqualität",
+      "Ideenrate",
+      "Jaccard-Fallback — Embeddings werden generiert",
+      "Konfidenz",
+      "Konzentration",
+      "Langzeit-Balance",
+      "Messpunkte",
+      "Metriken",
+      "Neuheit",
+      "Noch keine Eingriffe",
+      "Phase",
+      "Piggybacking",
+      "Rohdaten",
+      "Sekundär",
+      "Session-Balance",
+      "Snapshots",
+      "Sprecher",
+      "Stagnation",
+      "Stille-Quote",
+      "Trends",
+      "Turns",
+      "Ungleichgewicht",
+      "Vert.",
+      "Verteilung",
+      "Wörter",
+      "Wörter ·",
+      "Zustand",
+      "i"
+    ],
+    "components/session/SummaryPanel.tsx": [
+      "Erscheint nach den ersten Minuten",
+      "Live-Zusammenfassung",
+      "Warte auf Zusammenfassung..."
+    ],
+    "components/session/TranscriptFeed.tsx": [
+      "Warte auf Transkription...",
+      "neue"
+    ],
+    "components/session/VideoGrid.tsx": [
+      "Erneut versuchen",
+      "Video-Verbindung fehlgeschlagen"
+    ],
+    "components/setup/CreateSession.tsx": [
+      "(optional)",
+      "Aktiviert zeitbasierte Ziel-Erinnerungen durch den KI-Moderator",
+      "Beitreten...",
+      "Beschreibung (optional)",
+      "Brainstorming-Thema",
+      "Code kopieren",
+      "Dein Name",
+      "Die Kernfrage, die die Gruppe bearbeiten soll. Der KI-Moderator nutzt dies für thematisch passende Interventionen.",
+      "Erstelle...",
+      "Geplante Dauer (optional)",
+      "Gesprächsziele",
+      "Hilft der KI, relevante Unterthemen zu erkennen und blinde Flecken aufzudecken.",
+      "Join-Code",
+      "KI-Moderator spricht Interventionen laut aus. Deaktivieren für nur Text-Overlays.",
+      "Kein Host unter Teilnehmern",
+      "Kontext &amp; Hintergrund",
+      "Link kopieren",
+      "Metriken vor Teilnehmern verbergen",
+      "Moderations-Stufe",
+      "Neue Session",
+      "Niemand erhält Host-Rechte. Teilnehmer können nur beitreten und zuhören — kein Pausieren oder Beenden.",
+      "Session erstellt",
+      "Sprachausgabe (TTS)",
+      "Sprache",
+      "Teilnehmer sehen keine Echtzeit-Metriken. Nur Hosts und Co-Hosts haben Zugriff.",
+      "Teilnehmer-Einstellungen",
+      "Teilziel",
+      "Teilziel hinzufügen",
+      "Tipp: Eine konkrete Frage funktioniert besser als ein Stichwort.",
+      "Ziel",
+      "Ziel hinzufügen",
+      "min",
+      "oder",
+      "z.B. Anna",
+      "z.B. Wie können wir die Onboarding-Experience für neue Mitarbeitende verbessern?",
+      "z.B. Wir sind ein 50-Personen-Startup. Neue Mitarbeitende brauchen aktuell 3 Monate bis zur vollen Produktivität. Fokus auf: Remote-Onboarding, Buddy-System, Tooling."
+    ],
+    "components/setup/CreateSessionWizard.tsx": [
+      "Alle Optionen anzeigen",
+      "Defaults: Moderation, Deutsch (CH), Metriken-Analyse",
+      "Erstelle...",
+      "Schnell erstellen",
+      "Schnell erstellen — nur Titel eingeben",
+      "Session mit Standardeinstellungen erstellen",
+      "Titel",
+      "z.B. Produktideen Q2"
+    ],
+    "components/setup/ModuleSelector.tsx": [
+      "Benötigt",
+      "Features",
+      "Wird für Moderation benötigt"
+    ],
+    "components/setup/SessionSuccess.tsx": [
+      "Beitreten...",
+      "Code kopieren",
+      "Dein Name",
+      "Join-Code",
+      "Link kopieren",
+      "Session erstellt",
+      "z.B. Anna"
+    ],
+    "components/setup/steps/StepBasics.tsx": [
+      "&quot;Onboarding&quot;",
+      "&quot;Wie verbessern wir das Onboarding?&quot;",
+      "(optional)",
+      "Brainstorming-Thema",
+      "Definiere das Thema eurer Brainstorming-Session",
+      "Die Kernfrage oder das Thema, das die Gruppe bearbeiten soll. Der KI-Moderator nutzt dies, um Interventionen thematisch passend zu formulieren.",
+      "Grundlagen",
+      "Kontext &amp; Hintergrund",
+      "Sprache",
+      "Tipp: Formuliere eine konkrete Frage statt eines Stichwortes.",
+      "Weiter",
+      "Zusätzliche Infos helfen der KI, ein thematisches Raster zu erstellen und blinde Flecken zu erkennen, z.B. wer die Zielgruppe ist oder welche Aspekte relevant sind.",
+      "funktioniert besser als",
+      "z.B. Wie können wir die Onboarding-Experience für neue Mitarbeitende verbessern?",
+      "z.B. Wir sind ein 50-Personen-Startup. Neue Mitarbeitende brauchen aktuell 3 Monate bis zur vollen Produktivität. Fokus auf: Remote-Onboarding, Buddy-System, Tooling, Kulturvermittlung."
+    ],
+    "components/setup/steps/StepGoals.tsx": [
+      "Aktiviert zeitbasierte Ziel-Erinnerungen durch den KI-Moderator",
+      "Alles optional — du kannst direkt erstellen",
+      "Beschreibung (optional)",
+      "Details",
+      "Erstelle...",
+      "Erweiterte Einstellungen",
+      "Geplante Dauer",
+      "Gesprächsziele",
+      "Kein Host unter Teilnehmern",
+      "Metriken vor Teilnehmern verbergen",
+      "Niemand erhält Host-Rechte. Teilnehmer können nur beitreten und zuhören.",
+      "Teilnehmer sehen keine Echtzeit-Metriken. Nur Hosts und Co-Hosts haben Zugriff.",
+      "Teilziel",
+      "Teilziel hinzufügen",
+      "Ziel",
+      "Ziel hinzufügen",
+      "Zurück",
+      "min",
+      "oder"
+    ],
+    "components/setup/steps/StepModeration.tsx": [
+      "Defaults beibehalten",
+      "KI & Features",
+      "KI-Moderator spricht Interventionen laut aus. Deaktivieren für nur Text-Overlays.",
+      "Moderations-Stufe",
+      "Sprachausgabe (TTS)",
+      "Weiter",
+      "Wie soll die KI deine Session unterstützen?",
+      "Zurück"
+    ],
+    "components/shell/sidebar.tsx": [
+      "Brainstorming"
+    ]
+  }
+}
